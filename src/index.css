@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@theme inline {
+  --color-border: oklch(0.922 0 0);
+  --color-ring: oklch(0.708 0 0);
+  --color-light-blue: oklch(0.8255 0.1165 197.21);
+  --color-blue: oklch(0.4887 0.0805 242.84);
+  --color-dark-blue: oklch(0.3883 0.041 237.32);
+  --color-yellow: oklch(0.7999 0.1559 76.25);
+  --color-orange: oklch(0.6741 0.191 42.86);
+  --color-backgroud: lch(19.65 0 47.6);
+  --font-bangers: 'Bangers', cursive;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-backgroud text-white;
+  }
+}

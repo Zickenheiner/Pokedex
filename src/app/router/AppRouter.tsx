@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import PrivateRoute from './PrivateRoute';
 import PublicRoute from './PublicRoute';
+import PokemonPage from '@/features/pokemon/presentation/pages/PokemonPage';
 import HomePage from '@/features/home/presentation/pages/HomePage';
 
 export default function AppRouter() {
@@ -16,6 +17,7 @@ export default function AppRouter() {
     return (
       <Route path="/" element={<PrivateRoute loginLocation="/login" />}>
         <Route index element={<HomePage />} />
+        <Route path="/pokemon" element={<PokemonPage />} />
       </Route>
     );
   };

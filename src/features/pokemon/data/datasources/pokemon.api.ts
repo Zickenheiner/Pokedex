@@ -14,6 +14,7 @@ class PokemonApi {
       url: this.pokemonBaseUrl,
       method: methods.GET,
       query: params,
+      isPokemonApi: true,
     });
   }
 
@@ -21,6 +22,7 @@ class PokemonApi {
     return request<PokemonResponseDto>({
       url: `${this.pokemonBaseUrl}/${name}`,
       method: methods.GET,
+      isPokemonApi: true,
     });
   }
 
@@ -28,6 +30,7 @@ class PokemonApi {
     return request<PokemonSpeciesResponseDto>({
       url: `${this.pokemonBaseUrl}-species/${name}`,
       method: methods.GET,
+      isPokemonApi: true,
     });
   }
 }

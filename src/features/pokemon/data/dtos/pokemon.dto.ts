@@ -12,6 +12,17 @@ export interface PokemonResponseDto {
       };
     };
   };
+  stats: [
+    {
+      base_stat: number;
+      stat: {
+        name: string;
+      };
+    },
+  ];
+  cries: {
+    latest: string;
+  };
 }
 
 export interface PokemonsResponseDto {

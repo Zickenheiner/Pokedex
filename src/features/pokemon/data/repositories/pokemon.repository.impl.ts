@@ -12,19 +12,19 @@ class PokemonRepositoryImpl implements PokemonRepository {
 
   async getAll(params: QueryParam): Promise<PokemonEntity[]> {
     const response = await this.pokemonApi.getAll(params);
-    const dtos = await Promise.all(
-      response.results.map(async (dto) => {
-        const pokemon = await this.pokemonApi.getOne(dto.name);
-        const species = await this.pokemonApi.getSpecies(dto.name);
-        const language = species.names.find(
-          (name) => name.language.name === 'fr',
-        );
-        pokemon.name = language ? language.name : dto.name;
-        return pokemon;
-      }),
+    const entities = await Promise.all(
+      response.results.map(async (dto) => await this.getOne(dto.name)),
     );
-    const entities = dtos.map((dto) => this.pokemonMapper.toEntity(dto));
     return entities;
+  }
+
+  async getOne(name: string): Promise<PokemonEntity> {
+    const pokemon = await this.pokemonApi.getOne(name);
+    const species = await this.pokemonApi.getSpecies(name);
+    const languageFr = species.names.find(
+      (name) => name.language.name === 'fr',
+    );
+    return this.pokemonMapper.toEntity(pokemon, languageFr!.name, name);
   }
 
   async getNumberOfPokemons(): Promise<number> {

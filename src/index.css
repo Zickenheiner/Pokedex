@@ -3,15 +3,28 @@
 @import 'tw-animate-css';
 
 @theme inline {
-  --color-border: oklch(0.922 0 0);
-  --color-ring: oklch(0.708 0 0);
-  --color-light-blue: oklch(0.8255 0.1165 197.21);
-  --color-blue: oklch(0.4887 0.0805 242.84);
-  --color-dark-blue: oklch(0.3883 0.041 237.32);
-  --color-yellow: oklch(0.7999 0.1559 76.25);
-  --color-orange: oklch(0.6741 0.191 42.86);
-  --color-backgroud: lch(19.65 0 47.6);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-light-blue: var(--light-blue);
+  --color-blue: var(--blue);
+  --color-dark-blue: var(--dark-blue);
+  --color-yellow: var(--yellow);
+  --color-orange: var(--orange);
+  --color-white: var(--white);
+  --color-black: var(--black);
   --font-bangers: 'Bangers', cursive;
+}
+
+:root {
+  --border: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --light-blue: oklch(60.717% 0.15793 265.872);
+  --blue: oklch(0.4887 0.0805 242.84);
+  --dark-blue: oklch(0.3883 0.041 237.32);
+  --yellow: oklch(0.7999 0.1559 76.25);
+  --orange: oklch(0.6741 0.191 42.86);
+  --white: oklch(0.9062 0 47.6);
+  --black: oklch(23.929% 0.00003 271.152);
 }
 
 @layer base {
@@ -19,7 +32,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-backgroud text-white;
+    @apply bg-white text-white;
   }
   h1,
   h2,
@@ -27,7 +40,7 @@
   h4,
   h5,
   h6 {
-    @apply font-bold;
+    @apply font-bold text-blue text-center;
   }
   h1 {
     @apply text-4xl md:text-5xl lg:text-6xl xl:text-7xl;

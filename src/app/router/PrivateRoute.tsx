@@ -1,4 +1,5 @@
 import Navbar from '@/core/components/Navbar';
+import { useGetMe } from '@/features/auth/domain/hooks/user.hook';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 
 interface PrivateRouteProps {
@@ -7,8 +8,9 @@ interface PrivateRouteProps {
 
 export default function PrivateRoute({ loginLocation }: PrivateRouteProps) {
   const location = useLocation();
+  const { isSuccess } = useGetMe();
 
-  return true ? (
+  return isSuccess ? (
     <>
       <Navbar />
       <Outlet />

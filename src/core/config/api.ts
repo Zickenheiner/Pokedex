@@ -1,3 +1,4 @@
+import AuthLocalService from '@/features/auth/data/datasources/auth.local';
 import { ApiError } from '../errors/api.error';
 import type { QueryParam } from '../types/queryParam.type';
 
@@ -8,6 +9,7 @@ interface Config {
   data?: unknown;
   requireToken?: boolean;
   query?: QueryParam;
+  isPokemonApi?: boolean;
 }
 
 export const request = async <T = unknown>(config: Config): Promise<T> => {
@@ -27,12 +29,19 @@ export const request = async <T = unknown>(config: Config): Promise<T> => {
     config.url += `?${queryString}`;
   }
 
-  if (config.requireToken) init.credentials = 'include';
+  if (config.requireToken) {
+    const authLocal = new AuthLocalService();
+    init.headers = {
+      ...init.headers,
+      Authorization: `Bearer ${authLocal.getAccessToken() || ''}`,
+    };
+  }
 
-  const response: Response = await fetch(
-    `${import.meta.env.VITE_API_URL}${config.url}`,
-    init,
-  );
+  const apiUrl = config.isPokemonApi
+    ? 'https://pokeapi.co/api/v2/'
+    : import.meta.env.VITE_API_URL;
+
+  const response: Response = await fetch(`${apiUrl}${config.url}`, init);
 
   if (!response.ok) throw new ApiError(response.statusText, response.status);
 
@@ -48,4 +57,6 @@ export const methods = {
 
 export const endpoints = {
   pokemon: 'pokemon',
+  auth: 'login',
+  user: 'profile',
 };

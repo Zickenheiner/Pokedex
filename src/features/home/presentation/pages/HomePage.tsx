@@ -1,5 +1,5 @@
 import Loader from '@/core/components/Loader';
-import Button from '@/core/components/ui/Button';
+import Button from '@/core/components/ui/button';
 import routes from '@/core/constants/routes';
 import AuthLocalService from '@/features/auth/data/datasources/auth.local';
 import { useGetMe } from '@/features/auth/domain/hooks/user.hook';

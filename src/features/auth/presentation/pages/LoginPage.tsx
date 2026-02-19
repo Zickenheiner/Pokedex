@@ -1,6 +1,7 @@
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { useLogin } from '../../domain/hooks/auth.hook';
-import Button from '@/core/components/ui/Button';
+import Button from '@/core/components/ui/button';
+import { useState } from 'react';
 
 type Inputs = {
   username: string;
@@ -10,9 +11,16 @@ type Inputs = {
 export default function LoginPage() {
   const { register, handleSubmit } = useForm<Inputs>();
   const { mutate: login } = useLogin();
+  const [message, setMessage] = useState('');
 
   const onSubmit: SubmitHandler<Inputs> = (data) => {
-    login(data);
+    login(data, {
+      onError: () => {
+        setMessage(
+          'Échec de la connexion. Veuillez vérifier vos identifiants.',
+        );
+      },
+    });
   };
 
   return (
@@ -29,7 +37,7 @@ export default function LoginPage() {
             id="username"
             {...register('username')}
             required
-            className="bg-white rounded-lg text-white px-3 py-1"
+            className="bg-white text-black rounded-lg px-3 py-1"
             placeholder="Votre nom d'utilisateur"
           />
         </div>
@@ -40,13 +48,14 @@ export default function LoginPage() {
             id="password"
             {...register('password')}
             required
-            className="bg-white rounded-lg text-white px-3 py-1"
+            className="bg-white text-black rounded-lg px-3 py-1"
             placeholder="Votre mot de passe"
           />
         </div>
         <Button type="submit" animation={true}>
           Connexion
         </Button>
+        <p className="text-red-500 text-sm">{message}</p>
       </form>
     </div>
   );

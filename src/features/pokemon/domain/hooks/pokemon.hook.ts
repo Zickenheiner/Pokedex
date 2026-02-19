@@ -14,7 +14,7 @@ export const useGetAllPokemons = (params: QueryParam) => {
   });
 };
 
-export const useGetPokemon = (name: string) => {
+export const useGetOnePokemon = (name: string) => {
   const repository = new PokemonRepositoryImpl();
 
   return useQuery<PokemonEntity, ApiError>({

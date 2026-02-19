@@ -1,4 +1,4 @@
-import Button from '@/core/components/ui/Button';
+import Button from '@/core/components/ui/button';
 import routes from '@/core/constants/routes';
 import { useNavigate } from 'react-router-dom';
 

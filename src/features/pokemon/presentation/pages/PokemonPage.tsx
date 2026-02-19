@@ -6,7 +6,7 @@ import {
 import Pokemon from '../components/Pokemon';
 import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import Button from '@/core/components/ui/Button';
+import Button from '@/core/components/ui/button';
 
 export default function PokemonPage() {
   const [searchParams, setSearchParams] = useSearchParams();

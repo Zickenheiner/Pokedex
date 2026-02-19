@@ -8,6 +8,7 @@ const buttonVariants = cva(
       variant: {
         default: 'bg-blue',
         orange: 'bg-orange',
+        disabled: 'bg-gray-400 cursor-not-allowed',
       },
       animation: {
         true: 'hover:scale-105 active:scale-95',
@@ -21,8 +22,7 @@ const buttonVariants = cva(
 );
 
 interface ButtonProps
-  extends React.ComponentProps<'button'>,
-    VariantProps<typeof buttonVariants> {}
+  extends React.ComponentProps<'button'>, VariantProps<typeof buttonVariants> {}
 
 export default function Button({
   className,

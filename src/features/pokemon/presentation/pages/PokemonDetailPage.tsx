@@ -1,13 +1,13 @@
 import Loader from '@/core/components/Loader';
 import { useParams } from 'react-router-dom';
-import { useGetPokemon } from '../../domain/hooks/pokemon.hook';
+import { useGetOnePokemon } from '../../domain/hooks/pokemon.hook';
 import { useState } from 'react';
-import Button from '@/core/components/ui/Button';
+import Button from '@/core/components/ui/button';
 import Switch from '@/core/components/ui/switch';
 
 function StatBar({ label, value }: { label: string; value: number }) {
   return (
-    <div>
+    <div className="flex items-center gap-4">
       <div className="text-black font-semibold">{label}</div>
       <div className="w-64 rounded-full h-4 bg-blue/40">
         <div
@@ -23,7 +23,7 @@ export default function PokemonDetailPage() {
   const [isShiny, setIsShiny] = useState(false);
   const { name } = useParams<{ name: string }>();
   if (!name) return <Loader />;
-  const { data: pokemon } = useGetPokemon(name);
+  const { data: pokemon } = useGetOnePokemon(name);
   if (!pokemon) return <Loader />;
 
   return (

@@ -41,6 +41,11 @@ export default function CryGamePage() {
     setIsFinished(false);
   };
 
+  const selectPokemon = (pokemonId: number) => {
+    if (isFinished) return;
+    setSelectedPokemon(randomArrayOfPokemon[pokemonId]);
+  };
+
   useEffect(() => {
     generateGame();
   }, []);
@@ -58,36 +63,51 @@ export default function CryGamePage() {
         </p>
       </div>
       <div className="flex items-center gap-6">
-        <img
-          src={pokemons[randomArrayOfPokemon[0]].img.base}
-          alt=""
+        <div
           className={cn(
             'w-50 cursor-pointer hover:scale-105 transition duration-300 rounded-3xl',
             selectedPokemon === randomArrayOfPokemon[0] &&
               'border-4 border-dark-blue bg-dark-blue/20',
           )}
-          onClick={() => setSelectedPokemon(randomArrayOfPokemon[0])}
-        />
-        <img
-          src={pokemons[randomArrayOfPokemon[1]].img.base}
-          alt=""
+        >
+          <img
+            src={pokemons[randomArrayOfPokemon[0]].img.base}
+            onClick={() => selectPokemon(0)}
+          />
+          <h3 className="text-center">
+            {pokemons[randomArrayOfPokemon[0]].name.fr}
+          </h3>
+        </div>
+        <div
           className={cn(
             'w-50 cursor-pointer hover:scale-105 transition duration-300 rounded-3xl',
             selectedPokemon === randomArrayOfPokemon[1] &&
               'border-4 border-dark-blue bg-dark-blue/20',
           )}
-          onClick={() => setSelectedPokemon(randomArrayOfPokemon[1])}
-        />
-        <img
-          src={pokemons[randomArrayOfPokemon[2]].img.base}
-          alt=""
+        >
+          <img
+            src={pokemons[randomArrayOfPokemon[1]].img.base}
+            onClick={() => selectPokemon(1)}
+          />
+          <h3 className="text-center">
+            {pokemons[randomArrayOfPokemon[1]].name.fr}
+          </h3>
+        </div>
+        <div
           className={cn(
             'w-50 cursor-pointer hover:scale-105 transition duration-300 rounded-3xl',
             selectedPokemon === randomArrayOfPokemon[2] &&
               'border-4 border-dark-blue bg-dark-blue/20',
           )}
-          onClick={() => setSelectedPokemon(randomArrayOfPokemon[2])}
-        />
+        >
+          <img
+            src={pokemons[randomArrayOfPokemon[2]].img.base}
+            onClick={() => selectPokemon(2)}
+          />
+          <h3 className="text-center">
+            {pokemons[randomArrayOfPokemon[2]].name.fr}
+          </h3>
+        </div>
       </div>
       <div className="flex items-center gap-4">
         {isFinished ? (
